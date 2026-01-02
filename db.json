@@ -1,0 +1,22 @@
+{
+  "badges": [
+    {
+      "id": "1",
+      "email": "john.doe@esprit.tn",
+      "direction": "IT",
+      "tel": "12345678"
+    },
+    {
+      "id": "2",
+      "email": "Emna.MESSAOUDI@esprit.tn",
+      "direction": "HR",
+      "tel": "87654321"
+    },
+    {
+      "id": "3",
+      "email": "messaoudiemna75@esprit.tn",
+      "direction": "HR",
+      "tel": "87654321"
+    }
+  ]
+}

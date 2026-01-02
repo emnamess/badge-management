@@ -1,0 +1,30 @@
+<h2>Dashboard Admin</h2>
+<h3>Gestion des badges</h3>
+
+<h4>Liste des badges</h4>
+<ul>
+  <li *ngFor="let badge of badges">
+    {{ badge.id }}
+    
+    <!-- Si email est vide, afficher "Affecter" -->
+    <a *ngIf="!badge.email || badge.email === ''" 
+       [routerLink]="['/badge', badge.id]">
+      Affecter
+    </a>
+    
+    <!-- Si email existe, afficher "Details" -->
+    <button *ngIf="badge.email && badge.email !== ''" 
+            (click)="toggleDetails(badge.id)">
+      Details
+    </button>
+    
+    <!-- Afficher les détails si ce badge est sélectionné -->
+    <div *ngIf="selectedBadgeId === badge.id" 
+         style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; background: #f9f9f9;">
+      <p><strong>Email:</strong> {{ badge.email }}</p>
+      <p><strong>Direction:</strong> {{ badge.direction }}</p>
+      <p><strong>Tél:</strong> {{ badge.tel }}</p>
+      <button (click)="hideDetails()">Cacher</button>
+    </div>
+  </li>
+</ul>

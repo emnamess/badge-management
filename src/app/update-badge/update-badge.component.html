@@ -1,0 +1,71 @@
+<h2>Mettre à jour le Badge</h2>
+
+<div *ngIf="loading">
+  <p>Chargement...</p>
+</div>
+
+<div *ngIf="!loading && !badge">
+  <p>Badge non trouvé</p>
+</div>
+
+<div *ngIf="badge">
+  <p>Identifiant badge: {{ badgeId }}</p>
+  
+  <form (ngSubmit)="affecterBadge()" #badgeForm="ngForm">
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input 
+        id="email" 
+        [(ngModel)]="badge.email" 
+        name="email" 
+        #emailField="ngModel"
+        required 
+        pattern="[a-z0-9A-Z._%+-]+@esprit\.tn"
+      />
+      
+      <div *ngIf="emailField.invalid && (emailField.dirty || emailField.touched)" 
+           class="error-message">
+        <div *ngIf="emailField.errors?.['required']">
+          Le champ email est obligatoire.
+        </div>
+        <div *ngIf="emailField.errors?.['pattern']">
+          L'email doit se terminer par "esprit.tn".
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="direction">Direction *</label>
+      <input 
+        id="direction" 
+        [(ngModel)]="badge.direction" 
+        name="direction" 
+        required 
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="tel">Numéro tél *</label>
+      <input 
+        id="tel" 
+        [(ngModel)]="badge.tel" 
+        name="tel" 
+        #telField="ngModel"
+        required 
+        pattern="[0-9]{8}"
+      />
+      
+      <div *ngIf="telField.invalid && (telField.dirty || telField.touched)" 
+           class="error-message">
+        <div *ngIf="telField.errors?.['required']">
+          Le champ téléphone est obligatoire.
+        </div>
+        <div *ngIf="telField.errors?.['pattern']">
+          Le téléphone doit contenir exactement 8 chiffres.
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="!badgeForm.valid">Save</button>
+  </form>
+</div>
